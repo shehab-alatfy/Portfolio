@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shehab Al-atfy — Graphic Design, Video &amp; AI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="icon" type="image/webp" href="assets/shehab-logo.webp" />
+  <link rel="preload" as="image" href="assets/shehab-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            desk: '#131418',
+            chrome: '#1B1D23',
+            paper: '#F5F1E8',
+            paperLight: '#FAF8F3',
+            amberBrand: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C'
+            },
+            goldBrand: '#F59E0B',
+            tealBrand: '#0F766E',
+            sticky: '#FEF08A',
+            ink: '#1C1917'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+            display: ['Syne', 'Cairo', 'sans-serif'],
+            hand: ['Caveat', 'Cairo', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #131418;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(234, 88, 12, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 60%, rgba(15, 118, 110, 0.08), transparent 45%),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 2px, transparent 2px, transparent 24px);
+      color: #1C1917;
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+    .paper-sheet {
+      background-color: #F5F1E8;
+      box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .graph-paper {
+      background-color: #F5F1E8;
+      background-image:
+        linear-gradient(to right, rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .ruled-paper {
+      background-color: #FBF9F4;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(234, 88, 12, 0.14) 31px,
+        rgba(234, 88, 12, 0.14) 32px
+      );
+      background-position: 0 12px;
+    }
+    .amber-grid {
+      background-color: #EA580C;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .tape {
+      background: rgba(235, 229, 212, 0.72);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .push-pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #FDBA74, #EA580C 60%, #9A3412 100%);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.35);
+    }
+    .push-pin-teal {
+      background: radial-gradient(circle at 35% 30%, #5EEAD4, #0F766E 60%, #115E59 100%);
+    }
+    .folder-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-6px) rotate(-0.6deg);
+      box-shadow: 0 18px 34px -10px rgba(0,0,0,0.35);
+    }
+    .echo-text {
+      -webkit-text-stroke: 1.5px rgba(234, 88, 12, 0.26);
+      color: transparent;
+      user-select: none;
+    }
+    .filter-pill.active {
+      background-color: #EA580C;
+      color: #FFFFFF;
+      border-color: #EA580C;
+    }
+    .tool-rail-btn.active {
+      background-color: rgba(234, 88, 12, 0.2);
+      color: #FB923C;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.24s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberBrand-500/20 selection:text-amberBrand-700">
+
+  <!-- Studio Top Chrome Bar (Figma-inspired) -->
+  <header class="sticky top-0 z-40 bg-chrome/95 backdrop-blur-md border-b border-white/10 text-stone-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#cover" class="flex items-center gap-2.5 shrink-0">
+          <img src="assets/shehab-logo.webp" alt="Shehab Al-atfy Logo" class="h-8 w-auto object-contain drop-shadow" width="487" height="512" decoding="async" fetchpriority="high" />
+          <div class="hidden sm:block leading-none">
+            <div class="text-xs font-mono text-stone-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberBrand-500"></span>
+              <span>shehab_al_atfy_portfolio.fig</span>
+            </div>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-stone-400 border-s border-white/10 ps-3">
+          <a href="#cover" class="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors" data-i18n="navCover">Cover</a>
+          <a href="#about" class="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors" data-i18n="navAbout">Who Am I</a>
+          <a href="#contents" class="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors" data-i18n="navContents">Folders</a>
+          <a href="#work" class="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors" data-i18n="navWork">Projects</a>
+          <a href="#logos" class="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors" data-i18n="navLogos">Logos</a>
+          <a href="#contact" class="px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-white transition-colors" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-stone-400">
+          <span>100%</span>
+          <span class="text-amberBrand-400">•</span>
+          <span>LIVE</span>
+        </span>
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-amberBrand-600 text-xs font-semibold text-white transition-colors">
+          العربية
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amberBrand-600 hover:bg-amberBrand-500 text-white text-xs font-bold shadow-sm transition-colors">
+          <span data-i18n="navCta">Let's Talk</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation" class="lg:hidden p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-stone-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-chrome px-4 py-2.5 space-y-1">
+      <a href="#cover" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-stone-200 hover:bg-white/10" data-i18n="navCover">Cover</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-stone-200 hover:bg-white/10" data-i18n="navAbout">Who Am I</a>
+      <a href="#contents" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-stone-200 hover:bg-white/10" data-i18n="navContents">Folders</a>
+      <a href="#work" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-stone-200 hover:bg-white/10" data-i18n="navWork">Projects</a>
+      <a href="#logos" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-stone-200 hover:bg-white/10" data-i18n="navLogos">Logos</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-stone-200 hover:bg-white/10" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <div class="flex min-h-screen">
+    <!-- Left Vertical Studio Toolbar (Desktop) -->
+    <aside class="hidden lg:flex flex-col items-center gap-2 py-6 px-2.5 bg-chrome/80 border-e border-white/10 sticky top-14 h-[calc(100vh-3.5rem)] text-stone-400 shrink-0">
+      <a href="#cover" class="tool-rail-btn active p-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors" title="Cover Artboard">
+        <i data-lucide="mouse-pointer-2" class="w-4 h-4"></i>
+      </a>
+      <a href="#about" class="tool-rail-btn p-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors" title="Who Am I">
+        <i data-lucide="user-round" class="w-4 h-4"></i>
+      </a>
+      <a href="#contents" class="tool-rail-btn p-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors" title="Folder Index">
+        <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+      </a>
+      <a href="#work" class="tool-rail-btn p-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors" title="Case Studies">
+        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+      </a>
+      <a href="#logos" class="tool-rail-btn p-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors" title="Logos &amp; Marks">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+      </a>
+      <a href="#contact" class="tool-rail-btn p-2.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors" title="Contact">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </a>
+      <div class="mt-auto pt-4 border-t border-white/10 flex flex-col items-center gap-2">
+        <a href="https://drive.google.com/drive/folders/1L-BIl2KqIoC4-4vhmWeqWEQXdVa9KJvv?usp=sharing" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg hover:bg-white/10 hover:text-amberBrand-400 transition-colors" title="Google Drive Folder">
+          <i data-lucide="hard-drive" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/shehabalatfy" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg hover:bg-white/10 hover:text-amberBrand-400 transition-colors" title="LinkedIn">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Studio Canvas Desk -->
+    <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-14 sm:space-y-20 overflow-x-hidden">
+
+      <!-- =========================================================
+           ARTBOARD 01: COVER SHEET (Graph Paper + Layered Typography)
+           ========================================================= -->
+      <section id="cover" class="relative">
+        <div class="paper-sheet graph-paper rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+          <!-- Masking Tape Corners -->
+          <div class="tape w-24 h-7 -rotate-12 absolute -top-2 left-6 pointer-events-none"></div>
+          <div class="tape w-28 h-7 rotate-12 absolute -bottom-2 right-8 pointer-events-none"></div>
+
+          <!-- Top Meta Row -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
+            <div class="flex items-center gap-3">
+              <img src="assets/shehab-logo.webp" alt="Shehab Al-atfy Brand Logo" class="h-14 sm:h-16 w-auto object-contain" width="487" height="512" decoding="async" fetchpriority="high" />
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-widest text-amberBrand-600">since 2022</div>
+                <div class="font-hand text-xl sm:text-2xl text-ink font-bold leading-none mt-0.5" data-i18n="coverHandTop">A Graphic Design, Video &amp; AI</div>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-stone-300/80 shadow-sm text-xs font-bold text-ink">
+              <span class="w-2 h-2 rounded-full bg-tealBrand animate-pulse"></span>
+              <span data-i18n="availBadge">Available for Creative Collaborations</span>
+            </div>
+          </div>
+
+          <!-- Giant Layered Echo Typography -->
+          <div class="relative py-4 sm:py-8">
+            <div aria-hidden="true" class="echo-text font-display font-extrabold text-5xl sm:text-7xl lg:text-[7.2rem] tracking-tight leading-none absolute -top-3 sm:-top-5 left-0 right-0 pointer-events-none">
+              portfolio
+            </div>
+            <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-[7.2rem] text-amberBrand-600 tracking-tight leading-none relative z-10 drop-shadow-sm">
+              portfolio
+            </h1>
+
+            <!-- Figma Selection Box Overlay ("بورتفوليو") -->
+            <div class="mt-4 sm:mt-0 sm:flex sm:items-center sm:justify-between gap-6 relative z-20">
+              <div class="flex items-center gap-3">
+                <span class="font-hand text-2xl sm:text-3xl font-bold text-ink" data-i18n="coverOf">of Shehab Al-atfy</span>
+                <svg class="w-16 h-6 text-amberBrand-600 hidden sm:block" viewBox="0 0 80 24" fill="none">
+                  <path d="M2 16 C22 4, 48 22, 76 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="76" cy="10" r="3" fill="#F5F1E8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div class="inline-block relative mt-3 sm:mt-0">
+                <div class="border-2 border-tealBrand bg-amberBrand-600 text-white px-6 py-2.5 sm:px-8 sm:py-3 font-extrabold text-2xl sm:text-4xl tracking-wide shadow-lg relative">
+                  <span data-i18n="coverBoxAr">بورتفوليو</span>
+                  <!-- Selection Handles -->
+                  <span class="w-2.5 h-2.5 bg-white border-2 border-tealBrand absolute -top-1.5 -left-1.5"></span>
+                  <span class="w-2.5 h-2.5 bg-white border-2 border-tealBrand absolute -top-1.5 -right-1.5"></span>
+                  <span class="w-2.5 h-2.5 bg-white border-2 border-tealBrand absolute -bottom-1.5 -left-1.5"></span>
+                  <span class="w-2.5 h-2.5 bg-white border-2 border-tealBrand absolute -bottom-1.5 -right-1.5"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative 4-point Sparkles echoing Shehab's Logo -->
+          <svg class="w-10 h-10 text-amberBrand-500 absolute top-8 right-10 hidden sm:block opacity-90" viewBox="0 0 40 40" fill="currentColor">
+            <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/>
+          </svg>
+          <svg class="w-6 h-6 text-tealBrand absolute bottom-16 left-8 hidden sm:block opacity-85" viewBox="0 0 40 40" fill="currentColor">
+            <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/>
+          </svg>
+
+          <!-- Bottom Actions & Subtitle -->
+          <div class="mt-8 pt-6 border-t border-stone-300/70 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="space-y-1">
+              <div class="text-sm sm:text-base font-bold text-amberBrand-700" data-i18n="coverRoleEn">Graphic Designer • Video Editor • AI Content Creator</div>
+              <div class="text-xs sm:text-sm font-semibold text-stone-600" data-i18n="coverRoleAr">شهاب العطفي • مصمم جرافيك ومونتاج وصانع محتوى بالذكاء الاصطناعي</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="#contents" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white text-xs sm:text-sm font-bold shadow-md transition-colors">
+                <span data-i18n="coverCtaWork">Open Folders</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 text-amberBrand-400"></i>
+              </a>
+              <a href="https://drive.google.com/drive/folders/1L-BIl2KqIoC4-4vhmWeqWEQXdVa9KJvv?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 border border-stone-300 text-ink text-xs sm:text-sm font-bold transition-colors">
+                <i data-lucide="folder-open" class="w-4 h-4 text-amberBrand-600"></i>
+                <span data-i18n="coverCtaDrive">Drive Assets</span>
+              </a>
+              <a href="https://files.instinct.com/xf4bai9ifdtr-shehab-al-atfy-design-and-motion" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-tealBrand/10 hover:bg-tealBrand/20 text-tealBrand text-xs sm:text-sm font-bold transition-colors">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Instinct</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ARTBOARD 02: WHO AM I? (Scrapbook Desk Spread)
+           ========================================================= -->
+      <section id="about" class="relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Taped Polaroid Portrait + Yellow Sticky Note Skills -->
+          <div class="lg:col-span-3 space-y-6">
+            <!-- Polaroid Frame -->
+            <div class="bg-white p-3.5 pb-5 rounded-sm shadow-2xl -rotate-2 hover:rotate-0 transition-transform duration-300 relative max-w-xs mx-auto">
+              <div class="tape w-20 h-6 rotate-3 absolute -top-3 left-1/2 -translate-x-1/2"></div>
+              <div class="aspect-square overflow-hidden bg-stone-200">
+                <img src="assets/shehab-portrait.webp" alt="Shehab Al-atfy Portrait" class="w-full h-full object-cover" width="560" height="560" decoding="async" loading="lazy" />
+              </div>
+              <div class="mt-3 text-center font-hand text-2xl font-bold text-ink">that's me!</div>
+            </div>
+
+            <!-- Yellow Sticky Note: Skills -->
+            <div class="bg-sticky p-5 rounded-sm shadow-xl rotate-1 hover:rotate-0 transition-transform duration-300 relative max-w-xs mx-auto">
+              <div class="push-pin absolute -top-2 left-1/2 -translate-x-1/2"></div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-hand text-xl font-bold text-stone-700">skills</span>
+                <span class="font-display font-extrabold text-lg text-amberBrand-700" data-i18n="skillsTitle">المهارات</span>
+              </div>
+              <ul class="space-y-1.5 text-xs sm:text-sm font-semibold text-stone-800">
+                <li class="flex items-center gap-2"><span class="text-amberBrand-600">✦</span><span data-i18n="sk1">Graphic Design &amp; Visual Identity</span></li>
+                <li class="flex items-center gap-2"><span class="text-amberBrand-600">✦</span><span data-i18n="sk2">Social Media &amp; Print Campaigns</span></li>
+                <li class="flex items-center gap-2"><span class="text-amberBrand-600">✦</span><span data-i18n="sk3">Video Editing &amp; Motion Reels</span></li>
+                <li class="flex items-center gap-2"><span class="text-amberBrand-600">✦</span><span data-i18n="sk4">AI Commercial Video Production</span></li>
+                <li class="flex items-center gap-2"><span class="text-amberBrand-600">✦</span><span data-i18n="sk5">Creative Direction &amp; Storytelling</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Center Column: Ruled Notebook Sheet ("Who Am I? / من أنا؟") -->
+          <div class="lg:col-span-6">
+            <div class="paper-sheet ruled-paper rounded-xl p-6 sm:p-9 relative">
+              <svg class="w-8 h-8 text-amberBrand-600 absolute -top-3 -right-3 drop-shadow" viewBox="0 0 40 40" fill="currentColor">
+                <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/>
+              </svg>
+
+              <div class="flex items-baseline justify-between gap-4 flex-wrap">
+                <span class="font-hand text-2xl sm:text-3xl font-bold text-stone-700">hello there!</span>
+                <span class="text-xs font-mono font-bold text-tealBrand bg-tealBrand/10 px-2.5 py-1 rounded-md">01 — PROFILE</span>
+              </div>
+
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-amberBrand-600 mt-2 tracking-tight" data-i18n="whoTitle">
+                من أنا؟
+              </h2>
+              <div class="font-display font-extrabold text-lg sm:text-2xl text-ink tracking-wide uppercase mt-1">
+                SHEHAB AL-ATFY
+              </div>
+
+              <div class="mt-5 space-y-4 text-sm sm:text-base leading-relaxed text-stone-800 font-medium">
+                <p data-i18n="bioAr">
+                  مصمم جرافيك، محرر فيديو، وصانع محتوى بالذكاء الاصطناعي في الجيزة، مصر. أجمع بين دقة التفكير العلمي ومعايير الجودة (خريج علوم الأغذية بجامعة القاهرة بتقدير A-) وبين الإخراج البصري الحديث في الهويات التجارية، بطاقات المنتجات الدوائية، وفيديوهات الريلز عالية التأثير.
+                </p>
+                <p class="text-stone-600 text-xs sm:text-sm" data-i18n="bioEn">
+                  Graphic Designer, Video Editor &amp; AI Content Creator blending quality-driven precision with bold visual storytelling — from FAO Egypt &amp; World Food Forum campaigns to pharma launches and 24K+ audience growth.
+                </p>
+              </div>
+
+              <!-- Quick Stats Strip -->
+              <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-stone-300/80">
+                <div class="bg-white/80 rounded-xl p-3 border border-stone-200/90 text-center">
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-amberBrand-600">5+</div>
+                  <div class="text-[11px] font-bold text-stone-600" data-i18n="statBrands">Featured Brands</div>
+                </div>
+                <div class="bg-white/80 rounded-xl p-3 border border-stone-200/90 text-center">
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-ink">24K+</div>
+                  <div class="text-[11px] font-bold text-stone-600" data-i18n="statReach">Audience Scaled</div>
+                </div>
+                <div class="bg-white/80 rounded-xl p-3 border border-stone-200/90 text-center">
+                  <div class="font-display font-extrabold text-xl sm:text-2xl text-tealBrand">200+</div>
+                  <div class="text-[11px] font-bold text-stone-600" data-i18n="statTeam">Team Led</div>
+                </div>
+              </div>
+
+              <!-- Bottom Notebook Contact Footer -->
+              <div class="mt-6 pt-4 border-t border-stone-300/80 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs font-mono text-stone-700 space-y-1">
+                  <div class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-amberBrand-600"></i> 01015285329</div>
+                  <div class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5 text-amberBrand-600"></i> Shehabelatfy@gmail.com</div>
+                  <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-tealBrand"></i> Giza, Egypt</div>
+                </div>
+                <a href="#contact" class="font-hand text-2xl sm:text-3xl font-bold text-amberBrand-600 hover:text-amberBrand-700 transition-colors">
+                  let's connect! ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Pinned Experience Card + Pinned Tools Card -->
+          <div class="lg:col-span-3 space-y-6">
+            <!-- Experience Card -->
+            <div class="bg-paperLight p-5 rounded-sm shadow-xl rotate-1 hover:rotate-0 transition-transform duration-300 relative">
+              <div class="push-pin push-pin-teal absolute -top-2 left-1/2 -translate-x-1/2"></div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-hand text-xl font-bold text-stone-600">experience</span>
+                <span class="font-display font-extrabold text-lg text-amberBrand-600" data-i18n="expTitle">الخبرة</span>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div class="pb-2.5 border-b border-stone-200">
+                  <div class="font-bold text-ink" data-i18n="exp1">President — FA Model CU</div>
+                  <div class="text-[11px] font-mono text-amberBrand-600">OCT 2023 – OCT 2024 • 200+ TEAM</div>
+                </div>
+                <div class="pb-2.5 border-b border-stone-200">
+                  <div class="font-bold text-ink" data-i18n="exp2">Designer &amp; Creator — FAO Egypt</div>
+                  <div class="text-[11px] font-mono text-tealBrand">WORLD FOOD DAY 2023</div>
+                </div>
+                <div class="pb-2.5 border-b border-stone-200">
+                  <div class="font-bold text-ink" data-i18n="exp3">1st Place Grad Project — CU</div>
+                  <div class="text-[11px] font-mono text-stone-500">FOOD SCIENCE • GRADE A-</div>
+                </div>
+                <div>
+                  <div class="font-bold text-ink" data-i18n="exp4">McKinsey Forward &amp; Udacity</div>
+                  <div class="text-[11px] font-mono text-stone-500">LEADERSHIP &amp; MARKETING</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tools Card -->
+            <div class="bg-paperLight p-5 rounded-sm shadow-xl -rotate-1 hover:rotate-0 transition-transform duration-300 relative">
+              <div class="push-pin absolute -top-2 left-1/2 -translate-x-1/2"></div>
+              <div class="flex items-center justify-between mb-3.5">
+                <span class="font-hand text-xl font-bold text-stone-600">tools</span>
+                <span class="font-display font-extrabold text-lg text-amberBrand-600" data-i18n="toolsTitle">البرامج</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 mb-3">
+                <div class="aspect-square rounded-xl bg-[#001E36] text-[#31A8FF] font-display font-extrabold text-lg flex items-center justify-center shadow-sm">Ps</div>
+                <div class="aspect-square rounded-xl bg-[#330000] text-[#FF9A00] font-display font-extrabold text-lg flex items-center justify-center shadow-sm">Ai</div>
+                <div class="aspect-square rounded-xl bg-ink text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm">CapCut</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="py-2 px-2.5 rounded-xl bg-tealBrand text-white text-center font-bold text-xs shadow-sm">Canva Pro</div>
+                <div class="py-2 px-2.5 rounded-xl bg-amberBrand-600 text-white text-center font-bold text-xs shadow-sm">Google Flow</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ARTBOARD 03: TABLE OF CONTENTS — INTERACTIVE FOLDERS
+           ========================================================= -->
+      <section id="contents" class="relative">
+        <div class="paper-sheet rounded-2xl sm:rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+          <div class="tape w-24 h-6 -rotate-12 absolute -top-2 left-10 pointer-events-none"></div>
+          <div class="tape w-24 h-6 rotate-12 absolute -top-2 right-10 pointer-events-none"></div>
+
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div class="relative">
+              <div aria-hidden="true" class="echo-text font-display font-extrabold text-3xl sm:text-5xl absolute -top-2 left-0 pointer-events-none">table of contents</div>
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-amberBrand-600 relative z-10">table of contents</h2>
+            </div>
+            <div class="font-display font-extrabold text-2xl sm:text-4xl text-ink" data-i18n="tocAr">المحتويات</div>
+          </div>
+
+          <!-- Vibrant Amber-Orange Grid Board with 6 Clickable Folders -->
+          <div class="amber-grid rounded-2xl p-5 sm:p-8 shadow-inner relative">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <a href="#proj-innovic" class="folder-card block group">
+                <div class="bg-paper rounded-t-xl px-3.5 py-1.5 w-3/4 flex items-center justify-between text-[11px] font-bold text-ink">
+                  <span>Pharma &amp; AI</span>
+                  <span class="font-mono text-amberBrand-600">p.01</span>
+                </div>
+                <div class="bg-[#C2410C] group-hover:bg-ink transition-colors rounded-b-xl rounded-tr-xl p-4 text-white shadow-lg flex items-center justify-between gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+                    <img src="assets/logo-innovec.webp" alt="Innovec Logo" class="max-w-full max-h-full object-contain" width="512" height="372" decoding="async" loading="lazy" />
+                  </div>
+                  <div class="text-right min-w-0">
+                    <div class="text-[10px] font-mono opacity-75">01</div>
+                    <div class="font-display font-bold text-base sm:text-lg truncate">Innovec</div>
+                    <div class="text-[11px] text-amber-100/90 truncate" data-i18n="f1Sub">Drop Cards &amp; 7 AI Reels</div>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#proj-saf" class="folder-card block group">
+                <div class="bg-paper rounded-t-xl px-3.5 py-1.5 w-3/4 flex items-center justify-between text-[11px] font-bold text-ink">
+                  <span>Branding &amp; Motion</span>
+                  <span class="font-mono text-amberBrand-600">p.02</span>
+                </div>
+                <div class="bg-[#C2410C] group-hover:bg-ink transition-colors rounded-b-xl rounded-tr-xl p-4 text-white shadow-lg flex items-center justify-between gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+                    <img src="assets/logo-saf.webp" alt="SAF Logo" class="max-w-full max-h-full object-contain" width="512" height="512" decoding="async" loading="lazy" />
+                  </div>
+                  <div class="text-right min-w-0">
+                    <div class="text-[10px] font-mono opacity-75">02</div>
+                    <div class="font-display font-bold text-base sm:text-lg truncate">SAF Foundation</div>
+                    <div class="text-[11px] text-amber-100/90 truncate" data-i18n="f2Sub">Identity &amp; Reels</div>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#proj-summitx" class="folder-card block group">
+                <div class="bg-paper rounded-t-xl px-3.5 py-1.5 w-3/4 flex items-center justify-between text-[11px] font-bold text-ink">
+                  <span>Campaigns</span>
+                  <span class="font-mono text-amberBrand-600">p.03</span>
+                </div>
+                <div class="bg-[#C2410C] group-hover:bg-ink transition-colors rounded-b-xl rounded-tr-xl p-4 text-white shadow-lg flex items-center justify-between gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+                    <img src="assets/logo-summitx.webp" alt="Summit X Logo" class="max-w-full max-h-full object-contain" width="512" height="150" decoding="async" loading="lazy" />
+                  </div>
+                  <div class="text-right min-w-0">
+                    <div class="text-[10px] font-mono opacity-75">03</div>
+                    <div class="font-display font-bold text-base sm:text-lg truncate">Summit X</div>
+                    <div class="text-[11px] text-amber-100/90 truncate" data-i18n="f3Sub">Recruitment &amp; Visuals</div>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#proj-famodel" class="folder-card block group">
+                <div class="bg-paper rounded-t-xl px-3.5 py-1.5 w-3/4 flex items-center justify-between text-[11px] font-bold text-ink">
+                  <span>Video &amp; Leadership</span>
+                  <span class="font-mono text-amberBrand-600">p.04</span>
+                </div>
+                <div class="bg-[#C2410C] group-hover:bg-ink transition-colors rounded-b-xl rounded-tr-xl p-4 text-white shadow-lg flex items-center justify-between gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-white p-1 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="assets/logo-famodel.webp" alt="FA Model Logo" class="w-full h-full object-cover rounded-lg" width="512" height="512" decoding="async" loading="lazy" />
+                  </div>
+                  <div class="text-right min-w-0">
+                    <div class="text-[10px] font-mono opacity-75">04</div>
+                    <div class="font-display font-bold text-base sm:text-lg truncate">FA Model</div>
+                    <div class="text-[11px] text-amber-100/90 truncate" data-i18n="f4Sub">7 Videos &amp; Campaigns</div>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#proj-wff" class="folder-card block group">
+                <div class="bg-paper rounded-t-xl px-3.5 py-1.5 w-3/4 flex items-center justify-between text-[11px] font-bold text-ink">
+                  <span>Official Events</span>
+                  <span class="font-mono text-amberBrand-600">p.05</span>
+                </div>
+                <div class="bg-[#C2410C] group-hover:bg-ink transition-colors rounded-b-xl rounded-tr-xl p-4 text-white shadow-lg flex items-center justify-between gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+                    <img src="assets/logo-wff.webp" alt="WFF Egypt Logo" class="max-w-full max-h-full object-contain" width="512" height="512" decoding="async" loading="lazy" />
+                  </div>
+                  <div class="text-right min-w-0">
+                    <div class="text-[10px] font-mono opacity-75">05</div>
+                    <div class="font-display font-bold text-base sm:text-lg truncate">WFF Egypt</div>
+                    <div class="text-[11px] text-amber-100/90 truncate" data-i18n="f5Sub">FAO &amp; Youth Forum</div>
+                  </div>
+                </div>
+              </a>
+
+              <a href="#logos" class="folder-card block group">
+                <div class="bg-paper rounded-t-xl px-3.5 py-1.5 w-3/4 flex items-center justify-between text-[11px] font-bold text-ink">
+                  <span>Brand Marks</span>
+                  <span class="font-mono text-tealBrand">p.06</span>
+                </div>
+                <div class="bg-tealBrand group-hover:bg-ink transition-colors rounded-b-xl rounded-tr-xl p-4 text-white shadow-lg flex items-center justify-between gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+                    <img src="assets/shehab-logo.webp" alt="Shehab Logo" class="max-w-full max-h-full object-contain" width="487" height="512" decoding="async" loading="lazy" />
+                  </div>
+                  <div class="text-right min-w-0">
+                    <div class="text-[10px] font-mono opacity-75">06</div>
+                    <div class="font-display font-bold text-base sm:text-lg truncate" data-i18n="f6Title">Logos &amp; Marks</div>
+                    <div class="text-[11px] text-teal-100/90 truncate" data-i18n="f6Sub">Selected Identities</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-hand text-2xl font-bold text-ink">pick a folder ↗</span>
+            <span class="font-mono text-[11px] text-stone-500">SHEHAB AL-ATFY • INDEX 03</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ARTBOARD 04: CASE STUDY SPREADS (Exact 5-Project Sequence)
+           ========================================================= -->
+      <section id="work" class="space-y-10">
+        <!-- Filter Controls Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-chrome/90 border border-white/10 rounded-2xl p-4">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-widest text-amberBrand-400" data-i18n="workEyebrow">ARTBOARD ARCHIVE</div>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white" data-i18n="workHeading">Selected Case Studies</h2>
+          </div>
+          <div id="filterBar" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-xl border border-white/15 text-xs font-bold transition-all" data-i18n="filterAll">All (5)</button>
+            <button type="button" data-filter="design" class="filter-pill px-3.5 py-1.5 rounded-xl border border-white/15 bg-white/5 text-stone-200 hover:bg-white/10 text-xs font-bold transition-all" data-i18n="filterDesign">Design</button>
+            <button type="button" data-filter="video" class="filter-pill px-3.5 py-1.5 rounded-xl border border-white/15 bg-white/5 text-stone-200 hover:bg-white/10 text-xs font-bold transition-all" data-i18n="filterVideo">Video &amp; Reels</button>
+            <button type="button" data-filter="ai" class="filter-pill px-3.5 py-1.5 rounded-xl border border-white/15 bg-white/5 text-stone-200 hover:bg-white/10 text-xs font-bold transition-all" data-i18n="filterAi">AI Reels</button>
+            <button type="button" data-filter="branding" class="filter-pill px-3.5 py-1.5 rounded-xl border border-white/15 bg-white/5 text-stone-200 hover:bg-white/10 text-xs font-bold transition-all" data-i18n="filterBranding">Branding</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Artboard Case Studies Container -->
+        <div id="projectsContainer" class="space-y-12"></div>
+      </section>
+
+      <!-- =========================================================
+           ARTBOARD 05: LOGOS & VISUAL MARKS
+           ========================================================= -->
+      <section id="logos" class="relative">
+        <div class="paper-sheet rounded-2xl sm:rounded-3xl p-6 sm:p-10 relative">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div>
+              <div class="text-xs font-mono font-bold text-tealBrand">06 — BRAND MARKS</div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink mt-1" data-i18n="logosHeading">Logos &amp; Identity Marks</h2>
+            </div>
+            <a href="https://drive.google.com/drive/folders/1lUaPVLU_mzcMuip5voS7HjC8YZDsLu0K" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink hover:bg-amberBrand-600 text-white text-xs font-bold transition-colors">
+              <span data-i18n="logosDriveLink">Open Logos Folder</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <button type="button" data-lightbox="assets/shehab-logo.webp" class="group bg-white rounded-2xl border-2 border-amberBrand-500/40 p-5 flex flex-col items-center justify-center aspect-square shadow-md hover:-translate-y-1 transition-all">
+              <img src="assets/shehab-logo.webp" alt="Personal Brand Logo" class="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform" width="487" height="512" decoding="async" loading="lazy" />
+              <span class="mt-3 text-[11px] font-bold text-amberBrand-600">Personal Mark</span>
+            </button>
+            <button type="button" data-lightbox="assets/mark-01.webp" class="group bg-white rounded-2xl border border-stone-200 p-5 flex flex-col items-center justify-center aspect-square shadow-sm hover:-translate-y-1 hover:border-amberBrand-400 transition-all">
+              <img src="assets/mark-01.webp" alt="Logo 1" class="max-h-28 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform" width="400" height="404" decoding="async" loading="lazy" />
+              <span class="mt-3 text-[11px] font-semibold text-stone-500" data-i18n="clickZoom">Inspect</span>
+            </button>
+            <button type="button" data-lightbox="assets/mark-02.webp" class="group bg-white rounded-2xl border border-stone-200 p-5 flex flex-col items-center justify-center aspect-square shadow-sm hover:-translate-y-1 hover:border-amberBrand-400 transition-all">
+              <img src="assets/mark-02.webp" alt="Logo 2" class="max-h-28 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform" width="400" height="388" decoding="async" loading="lazy" />
+              <span class="mt-3 text-[11px] font-semibold text-stone-500" data-i18n="clickZoom">Inspect</span>
+            </button>
+            <button type="button" data-lightbox="assets/mark-03.webp" class="group bg-white rounded-2xl border border-stone-200 p-5 flex flex-col items-center justify-center aspect-square shadow-sm hover:-translate-y-1 hover:border-amberBrand-400 transition-all">
+              <img src="assets/mark-03.webp" alt="Logo 3" class="max-h-28 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform" width="400" height="418" decoding="async" loading="lazy" />
+              <span class="mt-3 text-[11px] font-semibold text-stone-500" data-i18n="clickZoom">Inspect</span>
+            </button>
+            <button type="button" data-lightbox="assets/mark-04.webp" class="group bg-white rounded-2xl border border-stone-200 p-5 flex flex-col items-center justify-center aspect-square shadow-sm hover:-translate-y-1 hover:border-amberBrand-400 transition-all">
+              <img src="assets/mark-04.webp" alt="Logo 4" class="max-h-28 w-auto object-contain rounded-lg group-hover:scale-105 transition-transform" width="400" height="400" decoding="async" loading="lazy" />
+              <span class="mt-3 text-[11px] font-semibold text-stone-500" data-i18n="clickZoom">Inspect</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ARTBOARD 06: CONTACT & PROJECT BRIEF
+           ========================================================= -->
+      <section id="contact" class="relative">
+        <div class="paper-sheet rounded-2xl sm:rounded-3xl p-6 sm:p-10 relative">
+          <div class="tape w-24 h-6 rotate-6 absolute -top-2 right-12 pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-5">
+              <div>
+                <div class="font-hand text-2xl sm:text-3xl font-bold text-amberBrand-600">let's connect!</div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink mt-1" data-i18n="contactHeading">Ready to Build Your Next Campaign?</h2>
+                <p class="text-sm text-stone-600 mt-2 leading-relaxed" data-i18n="contactDesc">
+                  Available for brand identities, graphic design, video editing, and AI commercial reels. Reach out directly via email or WhatsApp.
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-stone-200">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase text-stone-400" data-i18n="primaryEmail">Primary Email</div>
+                    <a href="mailto:Shehabelatfy@gmail.com" class="text-xs sm:text-sm font-bold text-ink hover:text-amberBrand-600 truncate block">Shehabelatfy@gmail.com</a>
+                  </div>
+                  <button type="button" data-copy="Shehabelatfy@gmail.com" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amberBrand-600 hover:text-white text-xs font-bold text-stone-700 transition-colors shrink-0" data-i18n="copyBtn">Copy</button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-stone-200">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase text-stone-400" data-i18n="altEmail">Alternate Email</div>
+                    <a href="mailto:Shehabalatfy2@gmail.com" class="text-xs sm:text-sm font-bold text-ink hover:text-amberBrand-600 truncate block">Shehabalatfy2@gmail.com</a>
+                  </div>
+                  <button type="button" data-copy="Shehabalatfy2@gmail.com" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amberBrand-600 hover:text-white text-xs font-bold text-stone-700 transition-colors shrink-0" data-i18n="copyBtn">Copy</button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-stone-200">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase text-stone-400" data-i18n="phoneLabel">Phone / WhatsApp</div>
+                    <a href="https://wa.me/201015285329" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-bold text-ink hover:text-tealBrand block">01015285329</a>
+                  </div>
+                  <button type="button" data-copy="01015285329" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-tealBrand hover:text-white text-xs font-bold text-stone-700 transition-colors shrink-0" data-i18n="copyBtn">Copy</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a href="https://www.linkedin.com/in/shehabalatfy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink hover:bg-amberBrand-600 text-white text-xs font-bold transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+                </a>
+                <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amberBrand-600 hover:bg-amberBrand-700 text-white text-xs font-bold transition-colors">
+                  <i data-lucide="palette" class="w-3.5 h-3.5"></i> Behance
+                </a>
+                <a href="https://files.instinct.com/xf4bai9ifdtr-shehab-al-atfy-design-and-motion" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-tealBrand hover:bg-teal-800 text-white text-xs font-bold transition-colors">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Instinct
+                </a>
+                <a href="https://drive.google.com/drive/folders/1L-BIl2KqIoC4-4vhmWeqWEQXdVa9KJvv?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:border-ink text-ink text-xs font-bold transition-colors">
+                  <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> Google Drive
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form id="contactForm" class="bg-white rounded-2xl border border-stone-200 p-6 shadow-md space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-bold text-lg text-ink" data-i18n="formTitle">Start a Project Brief</h3>
+                  <span class="bg-sticky px-2.5 py-0.5 rounded text-[11px] font-mono font-bold text-ink">p.07 ✓</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="senderName" class="block text-xs font-bold text-stone-600 mb-1" data-i18n="formName">Your Name</label>
+                    <input id="senderName" type="text" required placeholder="Shehab Al-atfy" class="w-full px-3.5 py-2.5 rounded-xl bg-paperLight border border-stone-200 focus:border-amberBrand-600 outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label for="projectType" class="block text-xs font-bold text-stone-600 mb-1" data-i18n="formService">Service Needed</label>
+                    <select id="projectType" class="w-full px-3.5 py-2.5 rounded-xl bg-paperLight border border-stone-200 focus:border-amberBrand-600 outline-none text-sm">
+                      <option value="Graphic Design & Branding">Graphic Design &amp; Branding</option>
+                      <option value="Video Editing & Reels">Video Editing &amp; Reels</option>
+                      <option value="AI Commercial Content">AI Commercial Content</option>
+                      <option value="Full Campaign Package">Full Campaign Package</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="projectMessage" class="block text-xs font-bold text-stone-600 mb-1" data-i18n="formMsg">Project Details</label>
+                  <textarea id="projectMessage" rows="4" required placeholder="Tell me about your brand, deliverables, and timeline..." class="w-full px-3.5 py-2.5 rounded-xl bg-paperLight border border-stone-200 focus:border-amberBrand-600 outline-none text-sm resize-none"></textarea>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amberBrand-600 hover:bg-amberBrand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span data-i18n="btnEmail">Send via Email</span>
+                  </button>
+                  <button id="sendWhatsAppBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealBrand hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span data-i18n="btnWa">Send via WhatsApp</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-stone-400 pb-6 font-mono">
+        © 2026 SHEHAB AL-ATFY • DESIGN, MOTION &amp; AI STUDIO PORTFOLIO
+      </footer>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 modal-backdrop bg-black/80 flex items-center justify-center p-4">
+    <div class="relative bg-paper rounded-2xl p-4 sm:p-6 max-w-3xl w-full shadow-2xl animate-pop">
+      <button id="closeLightbox" type="button" aria-label="Close preview" class="absolute top-3 right-3 p-2 rounded-xl bg-ink text-white hover:bg-amberBrand-600 transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Full size preview" decoding="async" class="w-full max-h-[75vh] object-contain rounded-xl bg-white" />
+      <div id="lightboxCaption" class="mt-3 text-center text-xs font-bold text-stone-600"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-ink border border-white/10 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amberBrand-400"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'innovic',
+        order: '01',
+        pageNum: 'p.01',
+        categories: ['design', 'video', 'ai'],
+        kickerEn: '01 — PHARMA DESIGN & AI REELS',
+        kickerAr: 'تصميم دوائي وريلز ذكاء اصطناعي',
+        handNote: 'details matter ✦',
+        title: { en: 'Innovic', ar: 'إينوفيك — Innovic' },
+        subtitle: {
+          en: 'Pharmaceutical A4 Drop Cards & 6 AI Commercial Reels',
+          ar: 'بطاقات طبية (A4 Drop Cards) و6 فيديوهات ريلز بالذكاء الاصطناعي'
+        },
+        summary: {
+          en: 'A clean healthcare marketing suite pairing high-clarity A4 medical drop cards for Toogera Syrup, Mephan-ON, and Olmosa Syrup with 6 generative AI commercial reels.',
+          ar: 'حملة تسويقية دوائية متكاملة تجمع بين تصميمات A4 الطبية لمنتجات Toogera وMephan-ON وOlmosa مع إنتاج 6 فيديوهات ريلز تجارية مدعومة بالذكاء الاصطناعي.'
+        },
+        deliverables: {
+          en: [
+            'Toogera Syrup A4 Drop Card (Omega-3 + 13 Elements)',
+            'Mephan-ON Triple Action Pain Relief Visuals',
+            'Olmosa Syrup Multivitamin Product Sheet',
+            '6 AI-Assisted Commercial Video Reels'
+          ],
+          ar: [
+            'تصميم A4 لمنتج Toogera Syrup (أوميجا 3 + 13 عنصرًا)',
+            'تصميم Mephan-ON بتركيبة ثلاثية المفعول',
+            'تصميم Olmosa Syrup للفيتامينات والمعادن',
+            'إنتاج 6 فيديوهات ريلز تجارية بالذكاء الاصطناعي'
+          ]
+        },
+        colors: ['#1D4ED8', '#F97066', '#FAF8F3', '#0F172A'],
+        images: [
+          { src: 'assets/logo-innovec.webp', label: 'INNOVEC Pharmaceutical — Official Brand Identity', contain: true }
+        ],
+        videos: [
+          { label: { en: 'AI Reel 01', ar: 'ريل 01' }, url: 'https://www.facebook.com/reel/1612865590033792' },
+          { label: { en: 'AI Reel 02', ar: 'ريل 02' }, url: 'https://www.facebook.com/reel/1712727283754812' },
+          { label: { en: 'AI Reel 03', ar: 'ريل 03' }, url: 'https://www.facebook.com/reel/1612492853856682' },
+          { label: { en: 'AI Reel 04', ar: 'ريل 04' }, url: 'https://www.facebook.com/reel/1806288470394189' },
+          { label: { en: 'AI Reel 05', ar: 'ريل 05' }, url: 'https://www.facebook.com/reel/946586438135429' },
+          { label: { en: 'AI Reel 06', ar: 'ريل 06' }, url: 'https://www.facebook.com/reel/1329129173606340' },
+          { label: { en: 'AI Reel 07', ar: 'ريل 07' }, url: 'https://www.facebook.com/reel/2494789887666393' }
+        ],
+        links: [
+          { label: { en: 'Open Innovec Drive Folder', ar: 'ملفات Innovec على Drive' }, url: 'https://drive.google.com/drive/folders/1ETUcqs5Fb0sojLUjXAaOIeAz5hIHO4nL', primary: true, icon: 'folder-open' },
+          { label: { en: 'Featured Reel Showcase', ar: 'الريل التعريفي' }, url: 'https://www.facebook.com/reel/1587630799015091', primary: false, icon: 'play-circle' }
+        ]
+      },
+      {
+        id: 'saf',
+        order: '02',
+        pageNum: 'p.02',
+        categories: ['branding', 'video'],
+        kickerEn: '02 — IDENTITY & MOTION',
+        kickerAr: 'هوية بصرية ومونتاج',
+        handNote: 'less but better →',
+        title: { en: 'SAF Foundation', ar: 'مؤسسة بذور وغذاء — SAF' },
+        subtitle: {
+          en: 'Seeds & Food Foundation for Sustainable Development',
+          ar: 'فيديوهات تعريفية وهوية بصرية للتنمية المستدامة'
+        },
+        summary: {
+          en: 'Promotional brand storytelling reels and visual identity collateral highlighting smallholder farmer empowerment, youth initiatives, and food safety innovation.',
+          ar: 'فيديوهات تعريفية وترويجية وأصول هوية بصرية لمؤسسة بذور وغذاء للتنمية المستدامة لإبراز تمكين صغار المزارعين والشباب وتعزيز سلامة الغذاء.'
+        },
+        deliverables: {
+          en: [
+            'Official Brand Intro Video ("Who We Are")',
+            'LinkedIn & Social Media Launch Reels',
+            'Cohesive Visual Identity & Motion Direction'
+          ],
+          ar: [
+            'فيديو تعريفي رسمي للمؤسسة («مين احنا؟»)',
+            'فيديوهات ريلز لإطلاق المنصات الرقمية',
+            'توحيد الهوية البصرية ونمط العرض المرئي'
+          ]
+        },
+        colors: ['#0F766E', '#EA580C', '#F5F1E8', '#1C1917'],
+        images: [
+          { src: 'assets/logo-saf.webp', label: 'SAF — Seeds & Food Foundation Official Logo', contain: true }
+        ],
+        links: [
+          { label: { en: 'Watch SAF Videos', ar: 'مشاهدة فيديوهات SAF' }, url: 'https://drive.google.com/drive/folders/1yK-owSvYObXe6j2gx3gFwKAFr_tkr8T7', primary: true, icon: 'play-circle' }
+        ]
+      },
+      {
+        id: 'summitx',
+        order: '03',
+        pageNum: 'p.03',
+        categories: ['design', 'video'],
+        kickerEn: '03 — CAMPAIGNS & SOCIAL',
+        kickerAr: 'حملات سوشيال ميديا',
+        handNote: 'bold visuals ✦',
+        title: { en: 'Summit X', ar: 'قمة Summit X' },
+        subtitle: {
+          en: 'Recruitment Campaigns & Scientific Visual Collateral',
+          ar: 'حملات الاستقطاب والتصميمات العلمية الترويجية'
+        },
+        summary: {
+          en: 'High-energy recruitment social media visuals, committee spotlight graphics, and promotional teaser motion built to drive student engagement and applications.',
+          ar: 'حملة بصرية متكاملة تشمل تصميمات استقطاب الأعضاء وبطاقات تعريف اللجان وفيديو ترويجي سريع الإيقاع لرفع التفاعل والتقديم.'
+        },
+        deliverables: {
+          en: [
+            'Multi-Post Recruitment Social Media Series',
+            'Committee Visual Identity & Scientific Cards',
+            'Promotional Event Teaser Reel'
+          ],
+          ar: [
+            'سلسلة تصميمات سوشيال ميديا لحملة التقديم',
+            'تصميمات اللجان والمحتوى العلمي البصري',
+            'فيديو ترويجي قصير للفعالية'
+          ]
+        },
+        colors: ['#EA580C', '#F59E0B', '#1E293B', '#F8FAFC'],
+        images: [
+          { src: 'assets/summitx-visual-01.webp', label: 'Summit X Campaign Visual 01' },
+          { src: 'assets/summitx-visual-02.webp', label: 'Summit X Campaign Visual 02' }
+        ],
+        links: [
+          { label: { en: 'Open Summit X Folder', ar: 'ملفات Summit X على Drive' }, url: 'https://drive.google.com/drive/folders/1fsgji9Mzg7M3DLNoXfvBeN4AjqHAJOpb', primary: true, icon: 'folder-open' }
+        ]
+      },
+      {
+        id: 'famodel',
+        order: '04',
+        pageNum: 'p.04',
+        categories: ['video', 'branding'],
+        kickerEn: '04 — CREATIVE LEADERSHIP & REELS',
+        kickerAr: 'قيادة إبداعية وفيديوهات ريلز',
+        handNote: '24K+ audience ↗',
+        title: { en: 'FA Model', ar: 'نموذج FA Model — جامعة القاهرة' },
+        subtitle: {
+          en: 'President, Creative Direction & 7+ Storytelling Reels',
+          ar: 'القيادة الإبداعية وإنتاج أكثر من 7 فيديوهات ريلز وحملات'
+        },
+        summary: {
+          en: 'Led a 200-member student model under FAO Egypt supervision, scaling social reach past 24K followers while producing 7+ highlight reels, Know Career S2 certificates, and season campaigns.',
+          ar: 'خلال رئاسة نموذج FA Model بجامعة القاهرة (فريق من 200 عضو وأكثر من 24 ألف متابع)، أشرفت على الحملات البصرية وأنتجت أكثر من 7 فيديوهات ريلز وشهادات Know Career.'
+        },
+        deliverables: {
+          en: [
+            '7+ Storytelling & Event Highlight Reels',
+            'Know Career S2 Official Certificates & Graphics',
+            'Season Visual Strategy Scaling to 24K+ Followers'
+          ],
+          ar: [
+            'أكثر من 7 فيديوهات ريلز وتغطيات للفعاليات',
+            'تصميم شهادات وهوية فعالية Know Career S2',
+            'حملات موسمية ساهمت في الوصول لأكثر من 24 ألف متابع'
+          ]
+        },
+        colors: ['#15803D', '#EA580C', '#FEF08A', '#1C1917'],
+        images: [
+          { src: 'assets/famodel-cert.webp', label: 'FA Model Know Career Certificate' },
+          { src: 'assets/famodel-tribute.webp', label: 'FA Model Season End Tribute' }
+        ],
+        videos: [
+          { label: { en: '★ Featured Main Video', ar: '★ الفيديو الرئيسي المهم' }, url: 'https://www.facebook.com/watch/?v=23890183997263530', featured: true },
+          { label: { en: 'Video 01', ar: 'فيديو 01' }, url: 'https://www.facebook.com/share/v/1DJKn61jRn/' },
+          { label: { en: 'Video 02', ar: 'فيديو 02' }, url: 'https://www.facebook.com/share/v/1BaGHs5zzg/' },
+          { label: { en: 'Video 03', ar: 'فيديو 03' }, url: 'https://www.facebook.com/share/v/19MRqTdf8v/' },
+          { label: { en: 'Video 04', ar: 'فيديو 04' }, url: 'https://www.facebook.com/share/v/19MuQc4rdj/' },
+          { label: { en: 'Video 05', ar: 'فيديو 05' }, url: 'https://www.facebook.com/share/v/1LRnX4HcaX/' },
+          { label: { en: 'Video 06', ar: 'فيديو 06' }, url: 'https://www.facebook.com/share/v/1G4dAm8V9m/' }
+        ],
+        links: [
+          { label: { en: 'Open FA Model Designs Folder', ar: 'مجلد تصميمات FA Model' }, url: 'https://drive.google.com/drive/folders/1F-tRgh6niQP58Kx5sYZCI37gFUyt1r5v', primary: true, icon: 'folder-open' },
+          { label: { en: 'Highlight Reel', ar: 'الريل المختصر' }, url: 'https://www.facebook.com/share/r/17vXoB1cbb/', primary: false, icon: 'play-circle' }
+        ]
+      },
+      {
+        id: 'wff',
+        order: '05',
+        pageNum: 'p.05',
+        categories: ['design', 'branding'],
+        kickerEn: '05 — OFFICIAL GLOBAL CAMPAIGNS',
+        kickerAr: 'حملات رسمية ودولية',
+        handNote: 'global impact ✦',
+        title: { en: 'World Food Forum – Egypt Chapter', ar: 'المنتدى العالمي للأغذية — فرع مصر' },
+        subtitle: {
+          en: 'Official Event Campaigns & Visual Communication',
+          ar: 'الحملات الرسمية والتواصل البصري للفعاليات الدولية'
+        },
+        summary: {
+          en: 'Official visual campaigns for WFF 2025 Flagship Event, Nepal 2025 Youth Side Event spotlights, Strategic Advisory Council posters, and FAO / Ministry of Youth & Sports awareness certificates.',
+          ar: 'أصول التواصل البصري لفرع مصر في المنتدى العالمي للأغذية (WFF Egypt)، شاملة حملات الفعالية الرئيسية 2025 وبوسترات المجلس الاستشاري وشهادات التوعية بالتعاون مع الفاو.'
+        },
+        deliverables: {
+          en: [
+            'WFF 2025 Flagship Event & Youth Representative Posters',
+            'Strategic & Advisory Council (SAC) Campaign Visuals',
+            'FAO & Ministry of Youth Official Certificates'
+          ],
+          ar: [
+            'بوسترات مشاركة مصر في فعالية WFF 2025 وممثلي الشباب',
+            'تصميمات حملة المجلس الاستشاري الاستراتيجي (SAC)',
+            'شهادات حملة التوعية بالتعاون مع الفاو ووزارة الشباب'
+          ]
+        },
+        colors: ['#0284C7', '#0F766E', '#F59E0B', '#F5F1E8'],
+        images: [
+          { src: 'assets/wff-flagship.webp', label: 'WFF 2025 Flagship Event Poster' },
+          { src: 'assets/wff-sac.webp', label: 'WFF Egypt SAC Poster' }
+        ],
+        links: [
+          { label: { en: 'Open WFF Egypt Folder', ar: 'ملفات WFF Egypt على Drive' }, url: 'https://drive.google.com/drive/folders/13liayH1eKYAl3ylECk1aHjJq0lwSjUAP', primary: true, icon: 'folder-open' }
+        ]
+      }
+    ];
+
+    const I18N = {
+      en: {
+        navCover: 'Cover',
+        navAbout: 'Who Am I',
+        navContents: 'Folders',
+        navWork: 'Projects',
+        navLogos: 'Logos',
+        navContact: 'Contact',
+        navCta: "Let's Talk",
+        coverHandTop: 'A Graphic Design, Video & AI',
+        availBadge: 'Available for Creative Collaborations',
+        coverOf: 'of Shehab Al-atfy',
+        coverBoxAr: 'بورتفوليو',
+        coverRoleEn: 'Graphic Designer • Video Editor • AI Content Creator',
+        coverRoleAr: 'شهاب العطفي • مصمم جرافيك ومونتاج وصانع محتوى بالذكاء الاصطناعي',
+        coverCtaWork: 'Open Folders',
+        coverCtaDrive: 'Drive Assets',
+        skillsTitle: 'Skills',
+        sk1: 'Graphic Design & Visual Identity',
+        sk2: 'Social Media & Print Campaigns',
+        sk3: 'Video Editing & Motion Reels',
+        sk4: 'AI Commercial Video Production',
+        sk5: 'Creative Direction & Storytelling',
+        whoTitle: 'Who Am I?',
+        bioAr: 'Graphic Designer, Video Editor, and AI Content Creator based in Giza, Egypt. Combining Cairo University Food Science precision (Grade A-) with modern brand identity, pharma drop cards, and high-retention motion reels.',
+        bioEn: 'From FAO Egypt World Food Day campaigns and World Food Forum Egypt Chapter visuals to leading a 200-member creative team at FA Model (24K+ followers).',
+        statBrands: 'Featured Brands',
+        statReach: 'Audience Scaled',
+        statTeam: 'Team Led',
+        expTitle: 'Experience',
+        exp1: 'President — FA Model CU',
+        exp2: 'Designer & Creator — FAO Egypt',
+        exp3: '1st Place Grad Project — CU',
+        exp4: 'McKinsey Forward & Udacity',
+        toolsTitle: 'Tools',
+        tocAr: 'Contents',
+        f1Sub: 'Drop Cards & AI Reels',
+        f2Sub: 'Identity & Reels',
+        f3Sub: 'Recruitment & Visuals',
+        f4Sub: '7+ Reels & Campaigns',
+        f5Sub: 'FAO & Youth Forum',
+        f6Title: 'Logos & Marks',
+        f6Sub: 'Selected Identities',
+        workEyebrow: 'ARTBOARD ARCHIVE',
+        workHeading: 'Selected Case Studies',
+        filterAll: 'All (5)',
+        filterDesign: 'Design',
+        filterVideo: 'Video & Reels',
+        filterAi: 'AI Reels',
+        filterBranding: 'Branding',
+        logosHeading: 'Logos & Identity Marks',
+        logosDriveLink: 'Open Logos Folder',
+        clickZoom: 'Inspect',
+        contactHeading: 'Ready to Build Your Next Campaign?',
+        contactDesc: 'Available for brand identities, graphic design, video editing, and AI commercial reels. Reach out directly via email or WhatsApp.',
+        primaryEmail: 'Primary Email',
+        altEmail: 'Alternate Email',
+        phoneLabel: 'Phone / WhatsApp',
+        copyBtn: 'Copy',
+        formTitle: 'Start a Project Brief',
+        formName: 'Your Name',
+        formService: 'Service Needed',
+        formMsg: 'Project Details',
+        btnEmail: 'Send via Email',
+        btnWa: 'Send via WhatsApp',
+        coloursLabel: 'COLOURS',
+        copiedMsg: 'Copied:',
+        briefMsg: 'Opening your message draft...'
+      },
+      ar: {
+        navCover: 'الغلاف',
+        navAbout: 'من أنا',
+        navContents: 'المحتويات',
+        navWork: 'المشاريع',
+        navLogos: 'الشعارات',
+        navContact: 'تواصل',
+        navCta: 'تواصل الآن',
+        coverHandTop: 'تصميم جرافيك • مونتاج • ذكاء اصطناعي',
+        availBadge: 'متاح للتعاون الإبداعي وحملات العلامات التجارية',
+        coverOf: 'شهاب العطفي',
+        coverBoxAr: 'بورتفوليو',
+        coverRoleEn: 'مصمم جرافيك • محرر فيديو • صانع محتوى بالذكاء الاصطناعي',
+        coverRoleAr: 'Graphic Designer • Video Editor • AI Content Creator',
+        coverCtaWork: 'تصفح المجلدات',
+        coverCtaDrive: 'ملفات Drive',
+        skillsTitle: 'المهارات',
+        sk1: 'تصميم الجرافيك والهوية البصرية',
+        sk2: 'حملات السوشيال ميديا والمطبوعات',
+        sk3: 'المونتاج وفيديوهات الريلز',
+        sk4: 'إنتاج الإعلانات بالذكاء الاصطناعي',
+        sk5: 'الإخراج الإبداعي والسرد البصري',
+        whoTitle: 'من أنا؟',
+        bioAr: 'مصمم جرافيك، محرر فيديو، وصانع محتوى بالذكاء الاصطناعي في الجيزة، مصر. أجمع بين دقة التفكير العلمي ومعايير الجودة (خريج علوم الأغذية بجامعة القاهرة بتقدير A-) وبين الإخراج البصري الحديث في الهويات التجارية وبطاقات المنتجات الدوائية وفيديوهات الريلز.',
+        bioEn: 'من حملات مكتب الفاو في مصر والمنتدى العالمي للأغذية (WFF Egypt) إلى قيادة فريق من 200 عضو في نموذج FA Model والوصول لأكثر من 24 ألف متابع.',
+        statBrands: 'مشاريع مختارة',
+        statReach: 'متابع تم الوصول لهم',
+        statTeam: 'عضو تمت قيادتهم',
+        expTitle: 'الخبرة',
+        exp1: 'رئيس نموذج FA Model جامعة القاهرة',
+        exp2: 'مصمم وصانع محتوى — الفاو مصر',
+        exp3: 'المركز الأول لمشروع التخرج — القاهرة',
+        exp4: 'برنامج McKinsey Forward وUdacity',
+        toolsTitle: 'البرامج',
+        tocAr: 'المحتويات',
+        f1Sub: 'بطاقات طبية وريلز AI',
+        f2Sub: 'هوية وفيديوهات',
+        f3Sub: 'حملات استقطاب وتصميمات',
+        f4Sub: '+7 ريلز وحملات',
+        f5Sub: 'الفاو والمنتدى العالمي',
+        f6Title: 'شعارات وهويات',
+        f6Sub: 'مختارات الشعارات',
+        workEyebrow: 'أرشيف اللوحات الإبداعية',
+        workHeading: 'دراسات الحالة المختارة',
+        filterAll: 'الكل (5)',
+        filterDesign: 'تصميم',
+        filterVideo: 'فيديو وريلز',
+        filterAi: 'ذكاء اصطناعي',
+        filterBranding: 'هوية وحملات',
+        logosHeading: 'الشعارات والعلامات البصرية',
+        logosDriveLink: 'فتح مجلد الشعارات',
+        clickZoom: 'تكبير',
+        contactHeading: 'جاهز لبناء حملتك القادمة؟',
+        contactDesc: 'متاح للهويات البصرية، تصميم الجرافيك، المونتاج، وريلز الذكاء الاصطناعي. تواصل مباشرة عبر البريد أو واتساب.',
+        primaryEmail: 'البريد الأساسي',
+        altEmail: 'البريد البديل',
+        phoneLabel: 'الهاتف / واتساب',
+        copyBtn: 'نسخ',
+        formTitle: 'ابدأ ملخص مشروعك',
+        formName: 'الاسم',
+        formService: 'الخدمة المطلوبة',
+        formMsg: 'تفاصيل المشروع',
+        btnEmail: 'إرسال عبر البريد',
+        btnWa: 'إرسال عبر واتساب',
+        coloursLabel: 'الألوان / COLOURS',
+        copiedMsg: 'تم النسخ:',
+        briefMsg: 'جارٍ فتح مسودة الرسالة...'
+      }
+    };
+
+    const state = { lang: 'en', activeFilter: 'all' };
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    function copyText(val) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(`${I18N[state.lang].copiedMsg} ${val}`)).catch(() => fallbackCopy(val));
+      } else {
+        fallbackCopy(val);
+      }
+    }
+
+    function fallbackCopy(val) {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(`${I18N[state.lang].copiedMsg} ${val}`);
+    }
+
+    function renderArtboards() {
+      const container = document.getElementById('projectsContainer');
+      const filtered = state.activeFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.categories.includes(state.activeFilter));
+
+      container.innerHTML = filtered.map(p => {
+        const title = p.title[state.lang];
+        const sub = p.subtitle[state.lang];
+        const summary = p.summary[state.lang];
+        const deliverables = p.deliverables[state.lang];
+        const kicker = state.lang === 'ar' ? p.kickerAr : p.kickerEn;
+        const secondaryKicker = state.lang === 'ar' ? p.kickerEn : p.kickerAr;
+
+        const galleryHtml = p.images.length === 1
+          ? `
+            <button type="button" data-lightbox="${p.images[0].src}" data-caption="${p.images[0].label}" class="group relative block w-full rounded-xl overflow-hidden bg-white p-2.5 shadow-lg border border-stone-200">
+              <div class="tape w-20 h-5 absolute -top-2 left-1/2 -translate-x-1/2 z-10"></div>
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-lg ${p.images[0].contain ? 'bg-white p-8 sm:p-10 flex items-center justify-center' : 'bg-stone-100'}">
+                <img src="${p.images[0].src}" alt="${title}" loading="lazy" decoding="async" class="w-full h-full ${p.images[0].contain ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-500" />
+              </div>
+            </button>
+          `
+          : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${p.images.map((img, i) => `
+                <button type="button" data-lightbox="${img.src}" data-caption="${img.label}" class="group relative block w-full rounded-xl overflow-hidden bg-white p-2.5 shadow-lg border border-stone-200 ${i === 0 ? '-rotate-1' : 'rotate-1'} hover:rotate-0 transition-all duration-300">
+                  <div class="tape w-16 h-5 absolute -top-2 left-1/2 -translate-x-1/2 z-10"></div>
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded-lg ${img.contain ? 'bg-white p-6 flex items-center justify-center' : 'bg-stone-100'}">
+                    <img src="${img.src}" alt="${img.label}" loading="lazy" decoding="async" class="w-full h-full ${img.contain ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          `;
+
+        const videosHtml = p.videos && p.videos.length
+          ? `
+            <div class="bg-white/90 rounded-2xl border border-stone-200/90 p-4 space-y-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-ink flex items-center gap-1.5">
+                  <i data-lucide="film" class="w-4 h-4 text-amberBrand-600"></i>
+                  <span>${state.lang === 'ar' ? 'الريلز والفيديوهات المنشورة' : 'Published Reels & Videos'} (${p.videos.length})</span>
+                </span>
+                <span class="font-mono text-[10px] text-stone-400">FACEBOOK</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${p.videos.map(v => `
+                  <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${v.featured ? 'bg-amberBrand-600 hover:bg-amberBrand-700 text-white shadow-md ring-2 ring-amberBrand-400/50' : 'bg-paperLight hover:bg-ink hover:text-white border border-stone-200 text-ink'}">
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5 ${v.featured ? 'text-yellow-200' : 'text-amberBrand-600'}"></i>
+                    <span>${v.label[state.lang]}</span>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+        return `
+          <article id="proj-${p.id}" class="paper-sheet rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+            <!-- Top Artboard Metadata Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-stone-300/70 text-xs font-bold">
+              <span class="font-mono text-amberBrand-600">${kicker}</span>
+              <span class="text-tealBrand">${secondaryKicker}</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+              <!-- Visual Showcase Left/Center -->
+              <div class="lg:col-span-8 space-y-4">
+                ${galleryHtml}
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed pt-1">${summary}</p>
+                ${videosHtml}
+              </div>
+
+              <!-- Pinned Info Sheet Right -->
+              <div class="lg:col-span-4">
+                <div class="bg-white rounded-sm shadow-xl border border-stone-200/90 p-5 relative space-y-4">
+                  <div class="push-pin absolute -top-2 left-1/2 -translate-x-1/2"></div>
+
+                  <div>
+                    <div class="font-hand text-xl font-bold text-stone-500">${p.id}</div>
+                    <h3 class="font-display font-extrabold text-2xl text-amberBrand-600 leading-tight">${title}</h3>
+                    <div class="text-xs font-bold text-stone-600 mt-1">${sub}</div>
+                  </div>
+
+                  <ul class="space-y-2 text-xs text-stone-700 font-medium">
+                    ${deliverables.map(d => `
+                      <li class="flex items-start gap-2">
+                        <span class="text-amberBrand-600 font-bold">✦</span>
+                        <span>${d}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+
+                  <!-- Color Swatches -->
+                  <div class="pt-3 border-t border-stone-100">
+                    <div class="text-[10px] font-mono font-bold text-stone-400 mb-2">${I18N[state.lang].coloursLabel}</div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                      ${p.colors.map(c => `
+                        <div class="space-y-1">
+                          <div class="h-7 rounded-md border border-stone-200 shadow-inner" style="background-color: ${c};"></div>
+                          <div class="text-[9px] font-mono text-stone-500 text-center">${c}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <!-- Action Links -->
+                  <div class="flex flex-col gap-2 pt-2">
+                    ${p.links.map(l => `
+                      <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${l.primary ? 'bg-amberBrand-600 hover:bg-amberBrand-700 text-white shadow-sm' : 'bg-stone-100 hover:bg-ink hover:text-white text-ink'}">
+                        <i data-lucide="${l.icon}" class="w-3.5 h-3.5"></i>
+                        <span>${l.label[state.lang]}</span>
+                      </a>
+                    `).join('')}
+                  </div>
+
+                  <!-- Sticky Page Number + Mini Layers Inspector -->
+                  <div class="flex items-end justify-between gap-2 pt-2">
+                    <span class="bg-sticky px-3 py-1.5 rounded-sm shadow text-xs font-hand font-bold text-ink -rotate-2">${p.pageNum} ✓</span>
+                    <div class="bg-ink text-stone-300 rounded-md px-2.5 py-1.5 text-[9px] font-mono leading-tight shadow-md">
+                      <div class="text-amberBrand-400 font-bold mb-0.5">LAYERS</div>
+                      <div>▪ artwork</div>
+                      <div>T type</div>
+                      <div>● colour</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Artboard Bottom Footer -->
+            <div class="mt-6 pt-4 border-t border-stone-300/60 flex items-center justify-between text-xs">
+              <span class="font-hand text-xl font-bold text-ink">${p.handNote}</span>
+              <span class="font-mono text-[11px] text-stone-500">SHEHAB AL-ATFY • ${p.order}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = lang === 'en' ? 'العربية' : 'English';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      renderArtboards();
+      try { localStorage.setItem('shehab_studio_lang', lang); } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem('shehab_studio_lang');
+        if (saved === 'ar' || saved === 'en') state.lang = saved;
+      } catch (e) {}
+
+      applyLanguage(state.lang);
+
+      // Language Switcher
+      document.getElementById('langToggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'ar' : 'en');
+      });
+
+      // Mobile Menu
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Filter Pills
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        state.activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#filterBar [data-filter]').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('bg-white/5', 'text-stone-200');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('bg-white/5', 'text-stone-200');
+        renderArtboards();
+      });
+
+      // Delegated Lightbox & Copy
+      document.addEventListener('click', (e) => {
+        const lb = e.target.closest('[data-lightbox]');
+        if (lb) {
+          document.getElementById('lightboxImg').src = lb.getAttribute('data-lightbox');
+          document.getElementById('lightboxCaption').textContent = lb.getAttribute('data-caption') || '';
+          document.getElementById('lightboxModal').classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          return;
+        }
+        const cp = e.target.closest('[data-copy]');
+        if (cp) {
+          copyText(cp.getAttribute('data-copy'));
+        }
+      });
+
+      const closeLb = () => {
+        document.getElementById('lightboxModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+      document.getElementById('closeLightbox').addEventListener('click', closeLb);
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLb();
+      });
+
+      // Contact Form -> Email / WhatsApp
+      const getBrief = () => ({
+        name: document.getElementById('senderName').value.trim(),
+        service: document.getElementById('projectType').value,
+        msg: document.getElementById('projectMessage').value.trim()
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { name, service, msg } = getBrief();
+        const subject = encodeURIComponent(`Portfolio Inquiry: ${service} — ${name}`);
+        const body = encodeURIComponent(`Hi Shehab,\n\nName: ${name}\nService: ${service}\n\nDetails:\n${msg}`);
+        showToast(I18N[state.lang].briefMsg);
+        window.open(`mailto:Shehabelatfy@gmail.com?subject=${subject}&body=${body}`, '_blank');
+      });
+
+      document.getElementById('sendWhatsAppBtn').addEventListener('click', () => {
+        const { name, service, msg } = getBrief();
+        if (!name || !msg) {
+          document.getElementById('contactForm').reportValidity();
+          return;
+        }
+        const text = encodeURIComponent(`Hi Shehab, I'm ${name}. I'd like to discuss a ${service} project: ${msg}`);
+        showToast(I18N[state.lang].briefMsg);
+        window.open(`https://wa.me/201015285329?text=${text}`, '_blank', 'noopener');
+      });
+
+      // Scroll-spy for left studio toolbar
+      const sectionIds = ['cover', 'about', 'contents', 'work', 'logos', 'contact'];
+      const railLinks = document.querySelectorAll('.tool-rail-btn');
+      let scrollTicking = false;
+      const onScroll = () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          let current = 'cover';
+          for (const id of sectionIds) {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= 160) current = id;
+          }
+          railLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+          });
+          scrollTicking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
